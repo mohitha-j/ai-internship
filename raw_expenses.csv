@@ -1,0 +1,14 @@
+transaction_id,category,amount
+TXN-1001,Events,120.00
+TXN-1002,Supplies,45.50
+TXN-1002,Supplies,45.50
+TXN-1003,Travel,85.00
+TXN-1004,Events,210.00
+TXN-1005,Supplies,25.00
+TXN-1006,Supplies,25.00
+TXN-1007,Travel,60.25
+TXN-1008,Events,
+TXN-1009,Supplies,18.75
+TXN-1010,Travel,$35.50
+TXN-1011,Events,95.00
+TXN-1012,Travel,40.00
