@@ -1,0 +1,25 @@
+=== 1. BASELINE STUDY HOURS STATISTICS ===
+Data: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Mean: 2.8125 | Median: 2.7500
+Population Variance (ddof=0): 1.5586 | Pop Std Dev: 1.2484
+Sample Variance (ddof=1):     1.7812 | Sample Std Dev: 1.3346
+
+=== 2. DOT PRODUCT, COVARIANCE & CORRELATION ===
+Quiz Marks: [42.0, 48.0, 55.0, 62.0, 68.0, 74.0, 81.0, 88.0]
+Dot Product (study_hours . quiz_marks): 1606.0000
+Sample Covariance (ddof=1):             21.3036
+Pearson Correlation (r):                0.994997 (strong positive linear association; does not imply causation)
+
+=== 3. GRADIENT DESCENT LOSS COMPARISON (100 EPOCHS) ===
+lr = 0.01 -> Initial Loss: 4417.75 | Epoch 10: 143.19 | Final Loss (Epoch 99): 59.77
+lr = 0.10 -> Initial Loss: 4417.75 | Epoch 5: 8060.83 | Final Loss (Epoch 99): 8.54e+08 (Diverged)
+
+=== 4. EDGE CASE A: OUTLIER TEST (5.0 -> 25.0) ===
+Outlier Data: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 25.0]
+Mean jumped:   2.8125 -> 5.3125
+Median steady: 2.7500 -> 2.7500
+Sample Var:    1.7812 -> 64.2812
+
+=== 5. EDGE CASE B: CONSTANT VECTOR TEST ([5.0]*8) ===
+Sample Std Dev: 0.0000
+Correlation Result: Undefined (division by zero: at least one vector has zero standard deviation).
