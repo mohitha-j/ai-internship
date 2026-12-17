@@ -1,0 +1,28 @@
+﻿=== CLASSIFICATION COMPARISON (Built-in Wine Dataset) ===
+Train samples: 133 | Held-out test samples: 45
+
+Logistic Regression    | 5-Fold CV Accuracy: 0.9775 (+/- 0.0184)
+KNN (k=5)              | 5-Fold CV Accuracy: 0.9553 (+/- 0.0431)
+SVM (RBF kernel)       | 5-Fold CV Accuracy: 0.9926 (+/- 0.0148)
+
+Selected model from CV: SVM (RBF kernel)
+
+=== HELD-OUT TEST EVALUATION ===
+Test Accuracy: 0.9778
+
+Confusion Matrix:
+[[15  0  0]
+ [ 0 18  0]
+ [ 0  1 11]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        15
+     class_1       0.95      1.00      0.97        18
+     class_2       1.00      0.92      0.96        12
+
+    accuracy                           0.98        45
+   macro avg       0.98      0.97      0.98        45
+weighted avg       0.98      0.98      0.98        45
+
