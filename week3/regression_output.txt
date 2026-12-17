@@ -1,0 +1,19 @@
+﻿=== REGRESSION COMPARISON (Synthetic Study Hours -> Exam Score) ===
+Train samples: 12 | Validation samples: 4
+
+Dummy (Mean Baseline)
+  MAE : 25.42
+  RMSE: 26.90
+  R^2 : -0.4810
+
+Linear Regression
+  MAE : 2.23
+  RMSE: 2.56
+  R^2 : 0.9866
+
+Polynomial Pipeline (deg=2)
+  MAE : 1.74
+  RMSE: 2.12
+  R^2 : 0.9908
+
+Selected model (lowest validation RMSE): Polynomial Pipeline (deg=2)
