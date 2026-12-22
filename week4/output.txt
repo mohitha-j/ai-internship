@@ -1,0 +1,65 @@
+﻿============================================================
+WEEK 4 MINI-LAB: DECISION TREES, CV & EVALUATION (load_wine)
+============================================================
+Dataset shape: 178 samples, 13 features
+Classes: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+
+Development split: 142 rows | Held-out test split: 36 rows
+
+--- 1. Depth Comparison (Train vs. 5-Fold CV Macro F1) ---
+max_depth=1                    | Train Macro F1: 0.520 | CV Mean Macro F1: 0.493 (+/- 0.018)
+max_depth=3                    | Train Macro F1: 0.994 | CV Mean Macro F1: 0.899 (+/- 0.056)
+max_depth=5                    | Train Macro F1: 1.000 | CV Mean Macro F1: 0.905 (+/- 0.057)
+max_depth=None (unrestricted)  | Train Macro F1: 1.000 | CV Mean Macro F1: 0.905 (+/- 0.057)
+
+--- 2. Grid Search (Depth x Min Samples Leaf) on 5-Fold CV ---
+Params: {'max_depth': 1, 'min_samples_leaf': 1}      | CV Macro F1: 0.493 (+/- 0.018)
+Params: {'max_depth': 1, 'min_samples_leaf': 2}      | CV Macro F1: 0.493 (+/- 0.018)
+Params: {'max_depth': 1, 'min_samples_leaf': 4}      | CV Macro F1: 0.493 (+/- 0.018)
+Params: {'max_depth': 3, 'min_samples_leaf': 1}      | CV Macro F1: 0.899 (+/- 0.056)
+Params: {'max_depth': 3, 'min_samples_leaf': 2}      | CV Macro F1: 0.891 (+/- 0.067)
+Params: {'max_depth': 3, 'min_samples_leaf': 4}      | CV Macro F1: 0.890 (+/- 0.057)
+Params: {'max_depth': 5, 'min_samples_leaf': 1}      | CV Macro F1: 0.905 (+/- 0.057)
+Params: {'max_depth': 5, 'min_samples_leaf': 2}      | CV Macro F1: 0.906 (+/- 0.074)
+Params: {'max_depth': 5, 'min_samples_leaf': 4}      | CV Macro F1: 0.890 (+/- 0.057)
+
+Selected Best Params: {'max_depth': 5, 'min_samples_leaf': 2} (CV Macro F1: 0.906)
+
+--- 3. Final Held-Out Test Evaluation ---
+Test Accuracy:  1.000
+Test Macro F1:  1.000
+
+Labeled Confusion Matrix (Rows = Actual, Columns = Predicted):
+Actual \ Pred   class_0   class_1   class_2
+class_0              12         0         0
+class_1               0        14         0
+class_2               0         0        10
+
+Per-Class Classification Report:
+              precision    recall  f1-score   support
+
+     class_0      1.000     1.000     1.000        12
+     class_1      1.000     1.000     1.000        14
+     class_2      1.000     1.000     1.000        10
+
+    accuracy                          1.000        36
+   macro avg      1.000     1.000     1.000        36
+weighted avg      1.000     1.000     1.000        36
+
+--- 4. Error Review ---
+No misclassifications on the held-out test set with this split.
+
+============================================================
+PART B: REGRESSION METRICS ON SMALL NUMERIC EXAMPLE
+============================================================
+Actual:    [10.0, 20.0, 30.0]
+Predicted: [12.0, 18.0, 36.0]
+Residuals (pred - actual): [2.0, -2.0, 6.0]
+MAE:  3.333
+MSE:  14.667
+RMSE: 3.830
+R^2:  0.780
+
+--- Boundary Checks ---
+Perfect prediction (zero error) -> MAE: 0.0, R^2: 1.0
+Empty input boundary check passed (caught expected error): Found array with 0 sample(s) (shape=(0,)) while a minimum of 1 is required.
